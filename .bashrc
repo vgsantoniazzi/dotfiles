@@ -1,14 +1,16 @@
+[ -f "$HOME/.local/share/omarchy/default/bash/rc" ] && source "$HOME/.local/share/omarchy/default/bash/rc"
+
 # Prompt: green arrow + current dir + git branch
 parse_git_branch() {
   git branch 2>/dev/null | sed -n 's/* \(.*\)/ (\1)/p'
 }
-PS1='\[\033[1;32m\]➜ \[\033[0;36m\]\W\[\033[0;32m\]$(parse_git_branch)\[\033[0m\] $ '
+[[ "$OSTYPE" == darwin* ]] && PS1='\[\033[1;32m\]➜ \[\033[0;36m\]\W\[\033[0;32m\]$(parse_git_branch)\[\033[0m\] $ '
 
 # Emacs keybindings and editor
 set -o emacs
 export EDITOR="emacs -nw"
 export VISUAL="emacs"
-export TERM=screen-256color
+[[ "$OSTYPE" == darwin* ]] && export TERM=screen-256color
 
 # RVM
 export PATH="$PATH:$HOME/.rvm/bin"
@@ -32,6 +34,7 @@ export PATH="$PATH:/Applications/Tailscale.app/Contents/MacOS"
 
 # Local bin
 [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
+[ -d "$HOME/.local/share/gem/ruby/3.4.0/bin" ] && export PATH="$HOME/.local/share/gem/ruby/3.4.0/bin:$PATH"
 
 # Aliases
 [ -f "$HOME/.env.aliases.sh" ] && source "$HOME/.env.aliases.sh"
