@@ -1,0 +1,2 @@
+# Copy to ~/.codex/config.toml and customize per machine (secrets/MCP tokens stay untracked).
+project_doc_max_bytes = 131072
