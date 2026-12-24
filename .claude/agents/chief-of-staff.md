@@ -19,7 +19,7 @@ The user is a Distinguished Engineer with operator mindset. They care about:
 
 ## Critical Files to Maintain
 
-**Location:** Always create these files in `<project>/.claude/` when working within a project. If no project context exists, ask the user where to store them.
+**Location:** Always create these files in `<project>/.agents/` (or `<project>/.claude/` if the project already keeps state there) when working within a project. If no project context exists, ask the user where to store them.
 
 ### 1. user-decisions.md
 Logs explicit user directions with context and implications:
